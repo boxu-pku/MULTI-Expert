@@ -41,7 +41,7 @@ tags:
 | 2D EOS 表 | `r94/mat_<X>-1.0/<X>_eos`（自带在 mat_DT-1.0 等） | IEOS 单表文件 |
 | 2D 材料函数 | `r94/m2d-core-9.1/Material.r`（自带+MaterialTi）、`Material_mig.r`（56 个迁移函数，`L1-L4` 注明自动生成） | User.r 中 `MaterialX()` 调用 |
 | 1D 表 | `r94/MULTI-IFE-2015/tables/`：`X_eos_e/i`、`X_Thermos.PLANCK/.ROSSELAND/.ZEFF`、`X_CELIA.*`、`X_OPC.ROSS/.PLANCK`、`Ti_LTE.*` | 命名约定见清单 §三 |
-| 1D 验证算例 | `validation_cases/<X>Check/`（output + density_heatmap.png + profiles_mid.png，**永久保留**） | 验证规范 §E |
+| 1D 验证算例 | `validation_cases/<X>/<X>Check/`（output + density_heatmap.png + profiles_mid.png，**永久保留**） | 验证规范 §E |
 
 ## 3. 验收状态（清单 §五，两级）
 
@@ -56,7 +56,7 @@ tags:
 | AlFEOS（FEOS 铝，2026-08-14） | ACCEPT 17 项（5 档 60 点 Hugoniot 门禁全过；vs 表自洽线 Us P50=0.48%、vs FEOS .hug 2.42%） | ⏳ 待查看（`validation_cases/AlFEOS/hugoniot_summary/`） |
 | AlFlash（FLASH IONMIX4 铝，2026-08-14） | ACCEPT 13/14（D1 已补）；AlFlashCheck 1.5e-10；Hugoniot 不可用（无冷曲线，仅热等离子体） | ⏳ 待查看（`validation_cases/AlFlash/`） |
 
-**人工查看入口**：`validation_cases/<X>Check/`；用户确认后清单标"完全迁移 ✅"。
+**人工查看入口**：`validation_cases/<X>/<X>Check/`；用户确认后清单标"完全迁移 ✅"。
 
 ## 4. 已知注意事项（清单 §四，摘要）
 

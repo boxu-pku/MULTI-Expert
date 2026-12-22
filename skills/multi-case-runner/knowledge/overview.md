@@ -5,7 +5,7 @@ category: overview
 source_anchors:
   - cases/2015CPC/RUN:L2-L16
   - cases/M2D_Radia_110/RUN:L1-L16
-  - validation_cases/TiCheck/RUN:L2-L16
+  - validation_cases/Ti/TiCheck/RUN:L2-L16
   - MULTI-2D_梳理文档.md §8.2-§8.4
 doc_ref: "MULTI-2D_梳理文档.md §8"
 created: 2026-08-11
@@ -74,7 +74,7 @@ multi.f95/tables/fort.12（软链）、multidata.mod、block（namelist 临时�
 | `cases/*` | Manager2015 Case→Clear 按 FILELIST 清残留快照；或手工对照 FILELIST |
 | `validation_cases/*` | **永久保留，禁止 CLEAR**（人工验收依据；README.md 明示） |
 
-CLEAR 脚本语义（`validation_cases/TiCheck/CLEAR` L17-L59）：按 FILELIST 逐行展开
+CLEAR 脚本语义（`validation_cases/Ti/TiCheck/CLEAR` L17-L59）：按 FILELIST 逐行展开
 （含通配符）生成保留清单，删除未保留项；支持 `-n` 干跑。
 
 ## 6. 延伸阅读

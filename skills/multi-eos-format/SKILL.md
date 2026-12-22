@@ -53,11 +53,12 @@ when_not_to_use: |
   - 1D 输入卡怎么挂表（eeos_file 等） → multi-1d-ife
   - 端到端新材料迁移 → multi-material-migration
   - 某种具体材料有哪些表 → multi-materials-db
+  - MULTI-3D 用的 MPQEOS 物态方程表（.eos.data）与 SNOP 不透明度表 → multi-3d-materials
 layer: knowledge
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -81,6 +82,7 @@ owner: claude
 | 1D 输入卡挂表（eeos_file/eeos_id 等） | `multi-1d-ife` |
 | 端到端新材料迁移 | `multi-material-migration` |
 | 某种材料有哪些表文件 | `multi-materials-db` |
+| MULTI-3D 的 MPQEOS/SNOP 表格式与生成 | `multi-3d-materials` |
 
 ## 2. 行为协议
 
@@ -157,3 +159,4 @@ agent/pitfalls/crlf-line-endings.md）。少数情况：字段本身少前导空
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 4 篇，锚点全部经 grep/read 验证） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

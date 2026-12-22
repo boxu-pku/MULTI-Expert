@@ -41,7 +41,7 @@ tags:
 
 1D 表文件：`tables/X_OPC.ROSS/.PLANCK`（sgo 格式，id=opc 表号；opc2sgo.py 转换）。
 2D opafun：opc 平均 Rosseland 表拟合式（`Material_mig.r`，注释含系数与误差）。
-验证算例：对应 `validation_cases/<X>Check/`（机器验收 ACCEPT 18 + CAVEAT 3，2026-08-11）。
+验证算例：对应 `validation_cases/<X>/<X>Check/`（机器验收 ACCEPT 18 + CAVEAT 3，2026-08-11）。
 
 ## 2. ⚠ 标记材料（清单 §1.2 注）
 

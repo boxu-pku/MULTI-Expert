@@ -12,7 +12,7 @@
 | 不透明度源 | `mat_Ti/SNOP_LTE.Planck/.Ross/.ZEFF`（30 群，SNOP） |
 | 2D 目标 | `r94/mat_Ti-1.0/Ti_eos` + `Material.r` 的 `MaterialTi()`（L418-L431） |
 | 1D 目标 | `tables/Ti_eos_e`（id 22000304）、`tables/Ti_eos_i`（22000305）、`tables/Ti_LTE.*` |
-| 验证算例 | `validation_cases/TiCheck/` |
+| 验证算例 | `validation_cases/Ti/TiCheck/` |
 
 ## 2. 实际执行（S1-S7b 摘要）
 
@@ -38,9 +38,9 @@ cd $M/r94/m2d-core-9.1 && x.2.library   # 重编译
 
 # S6 建算例（手工克隆首建，后固化为 batch_migrate 的 make_case）
 # S7 运行
-cd $M/validation_cases/TiCheck && ./RUN
+cd $M/validation_cases/Ti/TiCheck && ./RUN
 # S7b 可视化
-python3 $M/work/eos_opacity_tools/plot_1d_validation.py $M/validation_cases/TiCheck
+python3 $M/work/eos_opacity_tools/plot_1d_validation.py $M/validation_cases/Ti/TiCheck
 ```
 
 ## 3. 验收结论（S8-S9）

@@ -56,11 +56,12 @@ when_not_to_use: |
   - 结果可视化 → multi-visualize
   - 端到端新材料迁移 → multi-material-migration
   - 2D 程序（m2d-*）问题 → multi-architecture
+  - MULTI-3D.2026.2（3D 程序）的任何问题 → multi-3d-architecture / multi-3d-case-runner
 layer: knowledge
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -84,6 +85,7 @@ owner: claude
 | fort.10 可视化 | `multi-visualize` |
 | 端到端迁移 | `multi-material-migration` |
 | 2D 程序 | `multi-architecture` |
+| MULTI-3D 程序（3D 算例、引擎、网格） | `multi-3d-architecture` / `multi-3d-case-runner` |
 
 ## 2. 行为协议
 
@@ -97,7 +99,7 @@ owner: claude
 ## 3. 知识维护规则
 
 源码锚点以 `r94/MULTI-IFE-2015/m150304.f95`（4356 行）为准；
-算例模板以 `validation_cases/TiCheck/` 为准。
+算例模板以 `validation_cases/Ti/TiCheck/` 为准。
 
 ## 4. knowledge/ 子目录索引
 
@@ -154,3 +156,4 @@ Thermos 迁移表 id=0，输入卡就用 `*_id=0`。
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 5 篇） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

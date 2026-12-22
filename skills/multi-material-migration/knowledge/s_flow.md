@@ -92,21 +92,21 @@ python3 $MULTI/work/eos_opacity_tools/check_multi_file.py <每个迁移文件>
 
 ## S6 建 1D 验收算例
 
-`validation_cases/<X>Check/`（**独立目录，与 cases/ 官方算例分离，永久保留**）。
+`validation_cases/<X>/<X>Check/`（**独立目录，与 cases/ 官方算例分离，永久保留**）。
 设计模板见 `knowledge/case_design.md`；生成器：`batch_migrate.py:make_case()`（L246-L261，
 克隆 TiCheck 的 RUN/CLEAR + 写 data.in/FILELIST）。
 
 ## S7 运行算例
 
 ```bash
-cd $MULTI/validation_cases/<X>Check && ./RUN
+cd $MULTI/validation_cases/<X>/<X>Check && ./RUN
 # ktag 消失后查 output（判读见 multi-case-runner/knowledge/output_reading.md）
 ```
 
 ## S7b 可视化
 
 ```bash
-python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py $MULTI/validation_cases/<X>Check
+python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py $MULTI/validation_cases/<X>/<X>Check
 # 产物: density_heatmap.png + profiles_mid.png（存算例目录）
 ```
 
@@ -120,7 +120,7 @@ python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py $MULTI/validation_ca
 
 1. 更新《MULTI-2D_材料库清单.md》：材料行（分类/网格/群数/验证算例）+ §五验收记录，
    状态 = "**机器验收通过，待人工确认**"
-2. 向用户报告：清单行 + 查看入口（`validation_cases/<X>Check/` 的 output 与两张 PNG）
+2. 向用户报告：清单行 + 查看入口（`validation_cases/<X>/<X>Check/` 的 output 与两张 PNG）
 3. **用户明确确认后**标"完全迁移 ✅"（规范 §F；在此之前任何情况下不得标 ✅）
 
 ## 变更日志

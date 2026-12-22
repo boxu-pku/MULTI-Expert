@@ -10,7 +10,7 @@
 ```bash
 export MULTI=$MULTI_ROOT
 export PATH=$PATH:$MULTI/r94/boot-3.2:.
-cd $MULTI/validation_cases/TiCheck
+cd $MULTI/validation_cases/Ti/TiCheck
 rm -f ktag
 ./RUN
 # 等待（约 10 秒，121 步）
@@ -31,7 +31,7 @@ grep "relative error in energy" output         # 预期 |error| < 1e-6
 ## 3. 出图
 
 ```bash
-python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py $MULTI/validation_cases/TiCheck
+python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py $MULTI/validation_cases/Ti/TiCheck
 # 产物: density_heatmap.png + profiles_mid.png（存算例目录）
 ```
 

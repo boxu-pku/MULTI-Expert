@@ -31,7 +31,7 @@ python3 $M/work/eos_opacity_tools/check_multi_file.py <每个迁移文件>
 - A1 全部输出 ✓，退出码 0
 - A2 IEOS 的 NR/NE 与迁移记录一致；mgo 子表数=群数；sgo type 字符串正确
 
-## 2. B. 算例运行（必过，查 `validation_cases/<X>Check/output`）
+## 2. B. 算例运行（必过，查 `validation_cases/<X>/<X>Check/output`）
 
 | 条目 | 标准 |
 |---|---|
@@ -66,7 +66,7 @@ python3 $M/work/eos_opacity_tools/check_multi_file.py <每个迁移文件>
 迁移文件清单：
   - <文件1>（如 r94/mat_Ti-1.0/Ti_eos）
   - <文件2>（如 r94/MULTI-IFE-2015/tables/...）
-验收算例：$MULTI_ROOT/validation_cases/<X>Check
+验收算例：$MULTI_ROOT/validation_cases/<X>/<X>Check
   （已运行，结果在 output；可视化产物 density_heatmap.png / profiles_mid.png 已生成）
 迁移记录：<简要说一步骤 S1-S7b 的实际情况>
 
@@ -85,7 +85,7 @@ F 节人工确认由用户执行，不在你的检查范围）。
 
 ## 6. F. 人工确认（最终闸门，规范 §F）
 
-- F1 子 agent 全部 PASS 后，**用户**人工查看 `validation_cases/<X>Check/` 的
+- F1 子 agent 全部 PASS 后，**用户**人工查看 `validation_cases/<X>/<X>Check/` 的
   `output`、`density_heatmap.png`、`profiles_mid.png`
 - F2 用户明确确认 → 清单标"完全迁移 ✅"；之前状态 = "机器验收通过，待人工确认"
 - 任何情况下不得跳过/代替用户确认

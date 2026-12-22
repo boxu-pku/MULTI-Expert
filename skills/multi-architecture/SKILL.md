@@ -56,11 +56,12 @@ when_not_to_use: |
   - 材料清单 → multi-materials-db
   - 实际跑算例 → multi-case-runner
   - 实际改材料函数/迁移 → multi-material-migration
+  - MULTI-3D.2026.2 的 3D 模块清单、算例结构、时间步引擎、网格与 ALE → multi-3d-architecture（r94 语言、编译链、.s96_base 等基础设施两套程序相同，仍由本 skill 负责）
 layer: knowledge
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -83,6 +84,7 @@ GUI/后处理、标准算例库。一手来源是 `MULTI-2D_梳理文档.md`（�
 | 1D 程序细节 | `multi-1d-ife` |
 | 材料清单 | `multi-materials-db` |
 | 实际跑算例 | `multi-case-runner` |
+| MULTI-3D（3D 模块、3D 算例文件、时间步引擎、网格/ALE） | `multi-3d-architecture` |
 
 ## 2. 行为协议
 
@@ -149,3 +151,4 @@ dt 减半重试（超 32 次 STOP）（`M20_Step.r:L63-L139`）。
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 5 篇） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

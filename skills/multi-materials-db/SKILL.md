@@ -40,11 +40,12 @@ when_not_to_use: |
   - 加新材料（迁移流程） → multi-material-migration
   - 1D 输入卡怎么挂某材料的表 → multi-1d-ife
   - 材料数据的物理可靠性评估（指引来源追溯，不做背书）
+  - MULTI-3D 算例能用的材料（HDC/Au/U/DT/He/W 六种，MPQEOS+SNOP 表，与 2D 材料库不通用） → multi-3d-materials
 layer: knowledge
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -66,6 +67,7 @@ owner: claude
 | 不透明度来源与借用规则细节 | `multi-opacity` |
 | 加新材料 | `multi-material-migration` |
 | 1D 挂表写法 | `multi-1d-ife` |
+| MULTI-3D 能用哪些材料、3D 的表 | `multi-3d-materials` |
 
 ## 2. 行为协议
 
@@ -117,7 +119,7 @@ owner: claude
 | 2D 材料函数（自带+Ti） | `r94/m2d-core-9.1/Material.r` |
 | 2D 材料函数（迁移 56 个） | `r94/m2d-core-9.1/Material_mig.r` |
 | 1D 表库 | `r94/MULTI-IFE-2015/tables/` |
-| 验证算例 | `validation_cases/<X>Check/` |
+| 验证算例 | `validation_cases/<X>/<X>Check/` |
 
 ## 7. 待办
 
@@ -130,3 +132,4 @@ owner: claude
 | 2026-08-11 | 初始创建（knowledge 5 篇） | claude |
 | 2026-08-14 | AlFEOS 入库同步（77→78；overview/full_set/SKILL 三处） | claude |
 | 2026-08-14 | AlFlash 入库同步（78→79；FLASH IONMIX4 系列） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

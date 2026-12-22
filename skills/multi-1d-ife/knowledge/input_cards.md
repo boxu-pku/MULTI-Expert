@@ -7,8 +7,8 @@ source_anchors:
   - r94/MULTI-IFE-2015/m150304.f95:L2730-L2790
   - r94/MULTI-IFE-2015/m150304.f95:L2564-L2576
   - r94/MULTI-IFE-2015/m150304.f95:L2806-L2838
-  - validation_cases/TiCheck/data.in:L12-L86
-doc_ref: "材料迁移验证规范.md §3; validation_cases/TiCheck/data.in"
+  - validation_cases/Ti/TiCheck/data.in:L12-L86
+doc_ref: "材料迁移验证规范.md §3; validation_cases/Ti/TiCheck/data.in"
 created: 2026-08-11
 last_verified: 2026-08-11
 verifier: claude
@@ -38,7 +38,7 @@ tags:
 ## 2. &parameters 块（总控）
 
 namelist 声明 `L2652-L2657`；赋值 `L2667-L2707`。常用卡（以验证算例为基准，
-`validation_cases/TiCheck/data.in:L12-L59`）：
+`validation_cases/Ti/TiCheck/data.in:L12-L59`）：
 
 | 卡 | 含义 | 典型值 | 锚点 |
 |---|---|---|---|
@@ -111,7 +111,7 @@ wl=0.44e-4（cm）、itype=1（sin² 波形）。
 ## 7. 延伸阅读
 
 - `knowledge/table_loading.md`（六表加载细节）
-- `validation_cases/TiCheck/data.in`（基准模板）
+- `validation_cases/Ti/TiCheck/data.in`（基准模板）
 - `batch_migrate.py:L172-L243`（CASE_TEMPLATE 生成器）
 
 ## 8. 变更日志

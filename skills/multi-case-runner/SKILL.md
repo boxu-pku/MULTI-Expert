@@ -40,11 +40,12 @@ when_not_to_use: |
   - 算例物理设计/输入卡含义 → multi-1d-ife（1D）或 multi-architecture（2D）
   - 迁移新材料并建验收算例 → multi-material-migration
   - 表文件修复/验证 → multi-table-tools
+  - 3D 算例（cases/M3D_*，可执行文件 multi3d，RESTART 状态链续算） → multi-3d-case-runner
 layer: operator
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -65,6 +66,7 @@ owner: claude
 | 输入卡/物理设计 | `multi-1d-ife` / `multi-architecture` |
 | 迁移并新建验收算例 | `multi-material-migration` |
 | 表文件修复验证 | `multi-table-tools` |
+| 跑 MULTI-3D 算例（M3D_*） | `multi-3d-case-runner` |
 
 ## 2. 行为协议
 
@@ -118,7 +120,7 @@ RUN 机制以各算例 RUN 脚本与 `MULTI-2D_梳理文档.md §8` 为准。
 ```bash
 export MULTI=$MULTI_ROOT
 export PATH=$PATH:$MULTI/r94/boot-3.2:.
-cd $MULTI/validation_cases/TiCheck && ./RUN
+cd $MULTI/validation_cases/Ti/TiCheck && ./RUN
 # ktag 消失后判读 output（应含 normal program termination，error <1e-6）
 ```
 
@@ -137,3 +139,4 @@ cd $MULTI/validation_cases/TiCheck && ./RUN
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 4 + examples 2 + recipes 2） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

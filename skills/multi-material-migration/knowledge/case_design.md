@@ -1,11 +1,11 @@
 ---
-title: 验收算例设计模板（validation_cases/<X>Check）
+title: 验收算例设计模板（validation_cases/<X>/<X>Check）
 skill: multi-material-migration
 category: recipes
 source_anchors:
   - 材料迁移验证规范.md §3
   - work/eos_opacity_tools/batch_migrate.py:L172-L243
-  - validation_cases/TiCheck/data.in:L12-L86
+  - validation_cases/Ti/TiCheck/data.in:L12-L86
 doc_ref: "材料迁移验证规范.md §3"
 created: 2026-08-11
 last_verified: 2026-08-11
@@ -20,7 +20,7 @@ tags:
 
 # 验收算例设计模板
 
-> 本体：《材料迁移验证规范.md §3》。生成器：`batch_migrate.py` 的 CASE_TEMPLATE（L172-L243）+ make_case()（L246-L261）。基准实例：`validation_cases/TiCheck/`。
+> 本体：《材料迁移验证规范.md §3》。生成器：`batch_migrate.py` 的 CASE_TEMPLATE（L172-L243）+ make_case()（L246-L261）。基准实例：`validation_cases/Ti/TiCheck/`。
 
 ## 1. 设计原则
 
@@ -47,7 +47,7 @@ tags:
 ## 3. 文件构成（克隆自 TiCheck）
 
 ```
-validation_cases/<X>Check/
+validation_cases/<X>/<X>Check/
 ├── data.in        # 按模板生成（batch_migrate make_case）
 ├── RUN            # 克隆 TiCheck（gfortran 链）
 ├── CLEAR          # 克隆 TiCheck（⚠ 验收产物生成后禁止执行）

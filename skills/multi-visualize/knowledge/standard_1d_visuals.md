@@ -30,13 +30,13 @@ tags:
 
 **实体实现位于 MULTI1Dvisual 包内**（2026-09-07 迁入，用户指令：
 "放到包里作为工具函数，单独调用，不影响主窗口运行逻辑"）：
-`$MULTI_APP/MULTI1Dvisual2.3/utils/standard_visuals.py`（StandardVisualizer
+`~/myapp/MULTI1Dvisual2.3/utils/standard_visuals.py`（StandardVisualizer
 类；导入零副作用——不建 QApplication、不强设 matplotlib 后端，主窗口
 可安全导入复用）。
 
 ```bash
 # 单独脚本调用（offscreen）
-python3 $MULTI_APP/MULTI1Dvisual2.3/utils/standard_visuals.py <算例目录> [--shock ...]
+python3 ~/myapp/MULTI1Dvisual2.3/utils/standard_visuals.py <算例目录> [--shock ...]
 ```
 ```python
 # 库用法（主窗口/其它脚本内）

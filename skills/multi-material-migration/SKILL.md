@@ -4,7 +4,7 @@ description: |
   MULTI 新材料端到端迁移专家。按《材料迁移验证规范》S1-S9 执行：源文件复制与修复
   （fix_multi_file）→ 总 IEOS 拆分（split_ieos_table）→ 格式验证（check_multi_file）→
   拆分自洽抽查 → 2D 材料函数（Material.r/Material_mig.r + 重编译）→ 建 1D 验收算例
-  （validation_cases/<X>Check）→ 运行+可视化 → 子 agent 独立验收（A/B/C/D/E 条目）→
+  （validation_cases/<X>/<X>Check）→ 运行+可视化 → 子 agent 独立验收（A/B/C/D/E 条目）→
   登记清单 → 用户人工确认闸门。触发词：迁移, 新材料, 加材料, 加一种材料, migration,
   迁移流程, S1, S9, 验收, 子agent, 人工确认, 材料函数, Material.r, 验收算例,
   清单登记, batch_migrate, 全套迁移, 端到端
@@ -40,11 +40,12 @@ when_not_to_use: |
   - 只跑已有算例 → multi-case-runner
   - 只出图 → multi-visualize
   - 查已有材料 → multi-materials-db
+  - 给 MULTI-3D 加材料（声明式 material() + MPQEOS/SNOP 表，不走 S1-S9） → multi-3d-materials
 layer: operator
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -67,6 +68,7 @@ owner: claude
 | 不透明度源选用 | `multi-opacity` |
 | 只跑已有算例 | `multi-case-runner` |
 | 只出图 | `multi-visualize` |
+| 给 MULTI-3D 加一种材料 | `multi-3d-materials` |
 
 ## 2. 行为协议
 
@@ -94,7 +96,7 @@ owner: claude
 | S3 | 逐文件格式验证 | check_multi_file.py（全 ✓ 退出码 0） |
 | S4 | 拆分自洽抽查（Pe+Pi vs P_tot，与官方 Be 表偏差同量级） | 自写脚本（指南 §7.4 法） |
 | S5 | 2D 材料函数 + 重编译 | Material.r / Material_mig.r；`x.2.library` |
-| S6 | 建 1D 验收算例 `validation_cases/<X>Check/` | 克隆 TiCheck / make_case() |
+| S6 | 建 1D 验收算例 `validation_cases/<X>/<X>Check/` | 克隆 TiCheck / make_case() |
 | S7 | 运行算例 | `cd <X>Check && ./RUN` |
 | S7b | 可视化（density_heatmap.png + profiles_mid.png） | plot_1d_validation.py |
 | S8 | **新子 agent 独立验收**（提示词模板见 §5 规范） | A1-A2/B1-B6/C1-C3/D1/E1-E4 |
@@ -143,7 +145,7 @@ owner: claude
 
 ### Q3: 机器验收过了就能标"完全迁移 ✅"吗？
 **A**: **不能**。规范 §F：机器 ACCEPT 后状态="机器验收通过，待人工确认"；
-用户人工查看 `validation_cases/<X>Check/` 的 output 与两张 PNG 明确确认后，
+用户人工查看 `validation_cases/<X>/<X>Check/` 的 output 与两张 PNG 明确确认后，
 才能在清单标"完全迁移 ✅"。
 
 ## 7. 维护日志
@@ -152,3 +154,4 @@ owner: claude
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 4 + examples 1 + recipes 2） | claude |
 | 2026-08-18 | 新增 FEOS 源迁移规约（.feos 主表 + showeos .hug 参考线） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

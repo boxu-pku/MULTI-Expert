@@ -42,11 +42,12 @@ when_not_to_use: |
   - fort.10 格式本身的字节级细节 → multi-1d-ife（output_format）
   - 表文件数据绘图（EOS/不透明度表） → EOS-tools 的 opacity_plot / eos_query（可指引）
   - 迁移验收全流程 → multi-material-migration
+  - MULTI-3D 结果（B<时间>、r94A 二进制、mpp26/rgl4view、3D 的 output.csv） → multi-3d-postproc
 layer: tool
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -67,6 +68,7 @@ MULTI 结果出图：1D 走 `plot_1d_validation.py`（fort.10 ASCII → 密度�
 | fort.10 字节级格式 | `multi-1d-ife` |
 | 迁移验收全流程 | `multi-material-migration` |
 | EOS/不透明度表绘图 | 指引 EOS-tools（`cli/opacity_plot.py`、`eos_query.py`） |
+| MULTI-3D 结果可视化与读数据 | `multi-3d-postproc` |
 
 ## 2. 行为协议
 
@@ -103,7 +105,7 @@ MULTI 结果出图：1D 走 `plot_1d_validation.py`（fort.10 ASCII → 密度�
 ## 5. 示例问答（验收基准）
 
 ### Q1: 画 TiCheck 的密度热图
-**A**: `python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py validation_cases/TiCheck`——
+**A**: `python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py validation_cases/Ti/TiCheck`——
 产物 `density_heatmap.png`（ρ(x,t) 热图）与 `profiles_mid.png`（中间时刻
 ρ/Te/Ti/Ptot/Pe 三联剖面），存于算例目录。要求 fort.10 存在且记录数 ≥50。
 
@@ -136,3 +138,4 @@ MULTI1Dvisual2.2 要 Windows Multi1D 的**二进制** fort.10。用 plot_1d_vali
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 4 篇） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

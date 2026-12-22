@@ -46,11 +46,12 @@ when_not_to_use: |
   - 实际跑转换/拟合脚本 → multi-table-tools
   - 某种材料有哪些不透明度文件 → multi-materials-db
   - 辐射输运求解器内部（M19_Radia 数值算法） → multi-architecture（2D 模块层面）
+  - MULTI-3D.2026.2 的多群 Sn 辐射输运、ng/ngflag 群结构、3D 的表加载 → multi-3d-physics / multi-3d-materials
 layer: knowledge
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -73,6 +74,7 @@ owner: claude
 | 实际跑 opc2sgo/聚合/拟合脚本 | `multi-table-tools` |
 | 某种材料的不透明度文件位置 | `multi-materials-db` |
 | 端到端迁移 | `multi-material-migration` |
+| 3D 的辐射输运格式与群结构（ng/ngflag） | `multi-3d-physics` |
 
 ## 2. 行为协议
 
@@ -138,3 +140,4 @@ owner: claude
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 4 篇） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

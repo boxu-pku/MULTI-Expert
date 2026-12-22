@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_1d_case.sh — 跑 1D 算例的完整示例（环境 + RUN + 等待 + 判读）
 # 用法: bash run_1d_case.sh <算例目录>
-# 例:  bash run_1d_case.sh /home/ubuntu/local/MULTI-2D.2026.3/validation_cases/TiCheck
+# 例:  bash run_1d_case.sh /home/ubuntu/local/MULTI-2D.2026.3/validation_cases/Ti/TiCheck
 set -u
 export MULTI=/home/ubuntu/local/MULTI-2D.2026.3
 export PATH=$PATH:$MULTI/r94/boot-3.2:.

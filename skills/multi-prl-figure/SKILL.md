@@ -149,6 +149,17 @@ save_prl_figure(fig, out)      # 300 dpi + tight bbox
     `reshock_49190_states.py`（组合图范本：PlotEngine 重定向、共享轴
     参考线、字号基线）；`reshock_49190_secondary.py`（P–V Rayleigh/
     理论分支范本）。
+22. **轴外的图例与标注也要查压不压刻度标签/轴标**（2026-12-22 MULTI-3D
+    历史曲线实录）：只查"图例/角标两两 + 对曲线"时，兜底放到坐标区下方的
+    图例正好压在 x 刻度与轴标上，检测器却报 CLEAN。互检盒要加上刻度标签
+    与轴标（只参与两两互检，不参与对曲线的命中）。sharex 双面板下方没有
+    余地：图例放不下先改横排（ncol=2）、再降字号，仍不行就报 COLLISION
+    交人工，**不要默默外移**。角标（如 E 角标）同样走候选位置 + 重叠
+    检测——数据只到脉冲前期时纵轴量程小、固定角落会压线。范本
+    `.claude/skills/multi-3d-postproc/tools/plot_3d_history.py:L64-L83`
+    （`_text_boxes` 可动/静态盒）、`.claude/skills/multi-3d-postproc/tools/plot_3d_history.py:L140-L168`
+    （`place_legend`）、`.claude/skills/multi-3d-postproc/tools/plot_3d_history.py:L178-L188`
+    （`place_annotation`）。
 
 ## 与 multi-visualize 的分工
 

@@ -217,3 +217,41 @@ Hyades 转换参考代码：`$MULTI_LIBS/newmulti/Hyades相关/HYADES格式EOS�
 - 知识文件内容优先引用项目内已有 4 份治理文档与映射表，避免重复誊写导致不一致；知识条目写"摘要+锚点"。
 - pitfalls 持续增补：后续运行中每发现一个坑按模板追加，并在 LESSONS_LEARNED.md 登记。
 - 2D 算例（M2D_*）的运行验证暂未纳入本轮（周期长）；multi-case-runner 的知识条目里注明 2D 运行方法但标记"未逐一实测"。
+
+---
+
+## 10. v1.1 扩展：MULTI-3D（2026-12-22）
+
+**背景**：MULTI-3D.2026.2（首个正式版 3D 程序）于 2026-12-21 安装在 `$MULTI3D_ROOT`，
+与 1D/2D 共用 r94 基础设施，但算例结构、物理、材料表、输出与运行机制都不同，v1.0 的 10 个 skill 没有覆盖。
+完整说明见 `agent/ARCHITECTURE.md` §11 与 `agent/PROJECT_PLAN.md`（D-006 起）。
+
+### 10.1 新增 5 个 skill（状态 beta）
+
+| skill | 层 | 职责 | 知识源 |
+|---|---|---|---|
+| `multi-3d-architecture` | 知识 | 3D 模块清单、算例 20 个 .r 文件、state/thermo/ctrl、时间步进引擎、网格与对称块、ALE | `MULTI-3D.2026.2/r94/*`、`cases/M3D_spherical_MG_25k/*`、中文手册 |
+| `multi-3d-physics` | 知识 | 一步的物理：激光与射线追踪、多群 Sn 辐射输运、热传导限流、SSI 与鬼能量、流体子循环 | `compute.r`、`Laser.r`、`radia.r`、`r94/26_Radia`、`r94/26_corekit/r24code` |
+| `multi-3d-materials` | 知识 | 声明式 material()、MPQEOS 物态表、SNOP 不透明度表、表生成、加新材料 | `material.r`、`r94/26_corekit`、`r94/26_EOSOPA` |
+| `multi-3d-postproc` | 工具 | 输出文件、r94A 二进制读取（`tools/r94io.py`）、mpp26/rgl4view GUI、M3DPPS、Python 配方 | `binary_output.r`、`r94/lib-4.3/IO.r`、`r94/mpp26-2.2`、`r94/26_M3DPPS` |
+| `multi-3d-case-runner` | 操作 | 跑/监控/续算/清理/排错、批处理、改算例流程单 | `RUN`、`r94/CaseManager-1.1`、`r94/25_dt_engine`、真实运行记录 |
+
+### 10.2 约定（新增）
+
+- **锚点的根**：既有锚点相对 MULTI-2D.2026.3；指到 3D 树的一律 `MULTI-3D.2026.2/<路径>:L<起>-L<止>`。
+- **锚点机检常设**：`python3 agent/check_anchors.py`，标准"问题 0 处"。
+- **真身位置不变**：skill 与治理仍在 MULTI-2D.2026.3；MULTI-3D.2026.2 树的
+  `.claude/.zcode/.agents/skills` 是 15 个软链，另有指向本体系的 CLAUDE.md/AGENTS.md。
+- **镜像仓**新增路径变量 `$MULTI3D_ROOT`（见 `multi_env.sh`）。
+
+### 10.3 同批修正
+
+- 既有 skill 里 `validation_cases/TiCheck` → `validation_cases/Ti/TiCheck`、`<X>Check` → `<X>/<X>Check`
+  （目录自 2026-08-13 起按材料归组）；9 个既有 skill 补"3D 问题转 multi-3d-*"的边界声明。
+- 陷阱库 +15（`m3d-*` 12 条、误杀进程、目录归组、r94 `~` 语义）。
+
+### 10.4 未决事项（待用户裁定）
+
+- 5 个新 skill 的触发测试需在新对话里做，通过后由 beta 升 stable。
+- `work/eos_opacity_tools/run_all_cases.sh` 与 `batch_migrate.py` 仍用归组前的平铺路径（按铁律未改动）。
+

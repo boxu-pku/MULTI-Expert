@@ -44,11 +44,12 @@ when_not_to_use: |
   - 端到端新材料迁移（含算例/验收/登记全流程） → multi-material-migration
   - 结果可视化 → multi-visualize
   - 跑算例 → multi-case-runner
+  - MULTI-3D 材料表的生成（mpqeos/snop、26_EOSOPA） → multi-3d-materials；check_multi_file.py 能否验证 SNOP 输出的 .opa：待验证
 layer: tool
 phase: 1
 status: stable
 created: 2026-08-11
-last_updated: 2026-08-11
+last_updated: 2026-12-22
 owner: claude
 ---
 
@@ -71,6 +72,7 @@ owner: claude
 | 端到端迁移（S1-S9 全流程） | `multi-material-migration` |
 | 可视化 | `multi-visualize` |
 | 跑算例 | `multi-case-runner` |
+| 生成 MULTI-3D 的物态/不透明度表 | `multi-3d-materials` |
 
 ## 2. 行为协议
 
@@ -151,3 +153,4 @@ python3 cli/eos_convert.py --from hyades --to multi \
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-08-11 | 初始创建（knowledge 4 篇） | claude |
+| 2026-12-22 | MULTI-Expert v1.1：补充 3D 边界声明（MULTI-3D 问题转给 multi-3d-* skill）；修正 validation_cases 按材料归组后的路径（validation_cases/Ti/TiCheck、<X>/<X>Check） | claude |

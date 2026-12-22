@@ -55,14 +55,14 @@ CELIA 的 D_20G.PLANCK/D_20G.Rosseland**（纯氘表）——与 Multi_BACK 同�
 | **2015IND** | NIF 间接驱动 Be 烧蚀层靶（Lindl 1995）；20 ns、球形、辐射温度 80→250 eV |
 | **2015DIR** | 直接驱动 |
 
-## 4. 材料验证算例（`validation_cases/<X>Check`，47 个）
+## 4. 材料验证算例（`validation_cases/<X>/<X>Check`，47 个）
 
 为材料迁移验收设计的统一模板（材料迁移验证规范 §3）：
 - 平面（igeo=1）单材料平板，厚 ~2 μm，20 单元
 - 右侧 100 eV 恒定辐射浴（betar=1, itype=2, trad=100, tau=1e-9）
 - texit=1.2e-9，dt=1e-11（约 121 步，秒级完成）
 - 挂新迁移的 eeos/ieos/z/planck/ross 五表，eps_id=-1
-- 模板算例：`validation_cases/TiCheck/`；生成器：`batch_migrate.py` 的
+- 模板算例：`validation_cases/Ti/TiCheck/`；生成器：`batch_migrate.py` 的
   `CASE_TEMPLATE`（L172-L243）与 `make_case()`（L246-L261）
 - **产物永久保留**（人工验收依据），禁止 CLEAR
 

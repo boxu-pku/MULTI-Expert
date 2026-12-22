@@ -25,7 +25,7 @@ tags:
 
 ```bash
 python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py <算例目录>
-# 例: python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py validation_cases/TiCheck
+# 例: python3 $MULTI/work/eos_opacity_tools/plot_1d_validation.py validation_cases/Ti/TiCheck
 ```
 
 前提：算例目录内有 `fort.10`（ASCII）。产物**存于算例目录内**：

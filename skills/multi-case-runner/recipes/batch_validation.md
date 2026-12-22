@@ -11,7 +11,9 @@ bash $MULTI_ROOT/work/eos_opacity_tools/run_all_cases.sh
 ```
 
 脚本行为（`run_all_cases.sh:L8-L37`）：
-1. 遍历 `$MULTI/validation_cases/*Check`（跳过 TiCheck）
+1. 遍历 `$MULTI/validation_cases/*Check`（跳过 TiCheck）——**⚠ 2026-08-13 目录归组后这个通配已匹配不到任何目录**
+   （算例现在位于 `validation_cases/<材料>/<材料>Check`），脚本的 `run_all_cases.sh:L8` 尚未更新：
+   直接运行会一个算例都不跑。使用前先与用户确认是否修改脚本（见 agent/pitfalls/validation-cases-regrouped-by-material.md）
 2. 无 `multi` 可执行 → `./RUN`；有 → 清 `fort.10 fort.11 fort.12 block multidata.mod output cputime` 后 `./RUN`
 3. 等 ktag 消失（最多 120 秒；超时跳过绘图）
 4. `grep "normal program termination" output` → 提取能量误差打印

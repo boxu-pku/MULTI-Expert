@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # MULTI-Expert skill 包安装器
 #
-# 真身：本仓库 skills/（10 个自包含 skill）
+# 真身：本仓库 skills/（15 个自包含 skill；v1.1 起含 5 个 MULTI-3D skill）
 # 安装 = 把 skills/<name> 挂载到各 harness 的 skills 目录（默认符号链接，--copy 复制）
 #
 # 用法：
