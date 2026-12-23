@@ -9,7 +9,7 @@
 ## MULTI Skill 系统
 
 本项目包含 **15 个专门 skill**（8 知识 + 4 工具 + 3 操作），位于 `.claude/skills/`
-（其中 5 个 `multi-3d-*` 服务于另一棵程序树 `$MULTI3D_ROOT`，v1.1 新增，状态 beta；
+（其中 5 个 `multi-3d-*` 服务于另一棵程序树 `$MULTI3D_ROOT`，v1.1 新增，状态 stable（2026-12-23 升级）；
 那棵树里用 `.claude/.zcode/.agents/skills` 软链挂载同一套 skill）。
 （ZCode 用户经 `.zcode/skills/` 软链发现，同一实体）。
 架构定义见 `agent/ARCHITECTURE.md`，项目状态见 `agent/PROJECT_PLAN.md`。

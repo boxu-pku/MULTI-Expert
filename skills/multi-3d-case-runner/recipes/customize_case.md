@@ -16,7 +16,7 @@ doc_ref: "manual_zh/chapters/ch16_customize.tex §16"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 定制算例
   - 激光能量

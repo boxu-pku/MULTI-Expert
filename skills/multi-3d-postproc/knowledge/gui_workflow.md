@@ -13,7 +13,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §12.2（图形后处理）、§12.3（scanoutp
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - GUI
   - mpp26_22

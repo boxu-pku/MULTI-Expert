@@ -11,7 +11,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §3.1-§3.3, §15, 附录A"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 模块
   - 编译链

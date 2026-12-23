@@ -19,7 +19,7 @@ doc_ref: "manual_zh/chapters/ch09_engine.tex §9; manual_zh/chapters/ch11_runnin
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 监控
   - 续算

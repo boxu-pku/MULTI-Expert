@@ -16,7 +16,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §8.3, §7.4.1"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - SNOP
   - 不透明度

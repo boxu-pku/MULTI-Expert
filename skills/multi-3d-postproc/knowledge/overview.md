@@ -13,7 +13,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §12.1（输出文件一览）、§11.2（监�
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 输出文件
   - output.csv

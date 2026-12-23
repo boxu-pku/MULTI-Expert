@@ -13,7 +13,7 @@ doc_ref: "manual_zh/chapters/ch11_running.tex §11.5; manual_zh/chapters/ch13_ca
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 运行记录
   - 实测

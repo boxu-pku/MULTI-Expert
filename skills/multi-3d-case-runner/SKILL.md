@@ -43,7 +43,7 @@ when_not_to_use: |
   - 程序结构/引擎/网格原理、物理模型 → multi-3d-architecture / multi-3d-physics
 layer: operator
 phase: 1
-status: beta
+status: stable
 created: 2026-12-22
 last_updated: 2026-12-23
 owner: claude
@@ -116,11 +116,11 @@ owner: claude
 
 | 文件 | 内容 | 当前状态 |
 |---|---|---|
-| `knowledge/overview.md` | 十个 M3D 算例总表（靶型/群数/网格/激光/时长/CPU）与参数锚点、两类靶、推荐顺序 | beta |
-| `knowledge/run_protocol.md` | 标准运行流程、RUN 脚本逐行、三种启动方式、运行时目录文件、实测记录 | beta |
-| `knowledge/monitoring_restart.md` | 进度与健康度、日志块结构、结束标志、按 PID 停止、续算机制、从头开始、性能参考 | beta |
-| `knowledge/troubleshooting.md` | 排错表（信息原文→原因→处理→锚点）、真实重试日志解读、何时人工干预 | beta |
-| `knowledge/pitfalls.md` | 运行类踩坑摘要索引 | beta |
+| `knowledge/overview.md` | 十个 M3D 算例总表（靶型/群数/网格/激光/时长/CPU）与参数锚点、两类靶、推荐顺序 | stable |
+| `knowledge/run_protocol.md` | 标准运行流程、RUN 脚本逐行、三种启动方式、运行时目录文件、实测记录 | stable |
+| `knowledge/monitoring_restart.md` | 进度与健康度、日志块结构、结束标志、按 PID 停止、续算机制、从头开始、性能参考 | stable |
+| `knowledge/troubleshooting.md` | 排错表（信息原文→原因→处理→锚点）、真实重试日志解读、何时人工干预 | stable |
+| `knowledge/pitfalls.md` | 运行类踩坑摘要索引 | stable |
 
 ## 5. examples/ 与 recipes/
 
@@ -158,10 +158,11 @@ turbo 只用于检查安装（灰体、步长判据关闭、只算 5 ns），不
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-12-22 | 初始创建（MULTI-Expert v1.1：knowledge 5 + recipes 4 + examples 2；任务测试=2026-12-21 命令行编译运行、Manager RUN/CLEAR 实测） | claude |
+| 2026-12-23 | 升 **stable**（用户指示；ARCHITECTURE §7 三项验收均过：触发测试 T11 5/5、任务测试 T4–T10、锚点全量机检 0 问题） | claude |
 
 ## 8. 待办与已知问题
 
 - [x] 触发测试通过（2026-12-23）：新会话里"跑一下 M3D_spherical_turbo"→ 本 skill 被选中（未命中 multi-case-runner）
 - [ ] `examples/run_3d_case.sh` 未实际运行过（按规范不在无人值守时启动算例）
 - [ ] NIF 类算例（M3D_NIF_*）本机未完整跑过，时长只有手册数字
-- [ ] 等用户反馈后由 beta 升 stable
+- [x] 已升 stable（2026-12-23，用户指示；T11 触发测试通过）

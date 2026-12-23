@@ -13,7 +13,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §9.4-§9.5, §13.3"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 陷阱
   - 负体积

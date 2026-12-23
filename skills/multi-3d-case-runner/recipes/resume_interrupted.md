@@ -14,7 +14,7 @@ doc_ref: "manual_zh/chapters/ch11_running.tex §11.3; manual_zh/chapters/ch09_en
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 续算
   - RESTART

@@ -16,7 +16,7 @@
 | 操作层 skill（2） | ✅ 完成（2026-08-11） |
 | ZCode 发现兼容 + CLAUDE.md/AGENTS.md | ✅ 完成（2026-08-11，.zcode/skills 软链） |
 | 自检验收（§4 测试集） | 见 §4 逐项记录 |
-| **MULTI-3D 扩展（v1.1）**：5 个 `multi-3d-*` skill + 15 条陷阱 + 锚点机检脚本 | ✅ 内容完成（2026-12-22）；锚点全量机检 0 问题；触发测试 5/5 通过（2026-12-23）；升 stable 等用户试用后点头 |
+| **MULTI-3D 扩展（v1.1）**：5 个 `multi-3d-*` skill + 15 条陷阱 + 锚点机检脚本 | ✅ 内容完成（2026-12-22）；锚点全量机检 0 问题；触发测试 5/5 通过（2026-12-23）；5 个 skill 已升 stable（2026-12-23） |
 | 挂载到 MULTI-3D.2026.2 树 + 镜像仓同步 | ✅ 完成（2026-12-22）；镜像仓改动未提交，等用户确认后 commit/push |
 
 ## 2. Skill 状态表
@@ -33,16 +33,16 @@
 | multi-material-migration | 操作 | stable | 2026-08-11 | knowledge 4 + examples 1 + recipes 2；T1 演练通过（Gd 复查 ACCEPT 19/19） |
 | multi-case-runner | 操作 | stable | 2026-08-11 | knowledge 4 + examples 2 + recipes 2；T2 任务测试通过 |
 | multi-prl-figure | 工具 | stable | 2026-09-22 | 单文件 SKILL.md（IM_tool PRL 配方，用户三轮指正收敛 + 09-22 增补）；v1.0 文档漏记，v1.1 补登 |
-| multi-3d-architecture | 知识 | **beta** | 2026-12-22 | v1.1 新增；knowledge 7 篇；T7 锚点机检通过；触发测试 ✓（2026-12-23） |
-| multi-3d-physics | 知识 | **beta** | 2026-12-22 | v1.1 新增；knowledge 6 篇；代码片段逐字节比对；触发测试 ✓（2026-12-23） |
-| multi-3d-materials | 知识 | **beta** | 2026-12-22 | v1.1 新增；knowledge 5 篇；触发测试 ✓（2026-12-23） |
-| multi-3d-postproc | 工具 | **beta** | 2026-12-22 | v1.1 新增；knowledge 5 篇 + tools 3（r94io.py、make_figs.py、plot_3d_history.py）；T6 用真实产物核对；触发测试 ✓（2026-12-23） |
-| multi-3d-case-runner | 操作 | **beta** | 2026-12-22 | v1.1 新增；knowledge 5 + recipes 4 + examples 2；T4/T5 任务实测；触发测试 ✓（2026-12-23） |
+| multi-3d-architecture | 知识 | **stable** | 2026-12-23 | v1.1 新增；knowledge 7 篇；T7 锚点机检通过；触发测试 ✓（2026-12-23） |
+| multi-3d-physics | 知识 | **stable** | 2026-12-23 | v1.1 新增；knowledge 6 篇；代码片段逐字节比对；触发测试 ✓（2026-12-23） |
+| multi-3d-materials | 知识 | **stable** | 2026-12-23 | v1.1 新增；knowledge 5 篇；触发测试 ✓（2026-12-23） |
+| multi-3d-postproc | 工具 | **stable** | 2026-12-23 | v1.1 新增；knowledge 5 篇 + tools 3（r94io.py、make_figs.py、plot_3d_history.py）；T6 用真实产物核对；触发测试 ✓（2026-12-23） |
+| multi-3d-case-runner | 操作 | **stable** | 2026-12-23 | v1.1 新增；knowledge 5 + recipes 4 + examples 2；T4/T5 任务实测；触发测试 ✓（2026-12-23） |
 
 **状态判据**（ARCHITECTURE.md §7）：draft=骨架；beta=knowledge 齐+问答测试；stable=通过 §4 验收。
 2026-08-11 §4 全部验收项通过，9 个 skill 统一升 stable；multi-prl-figure 于 2026-09-22 定稿。
-2026-12-22 新增的 5 个 `multi-3d-*` skill 置 beta：知识齐、锚点机检过、任务测试已做，
-触发测试已于 2026-12-23 通过（T11）；机检条件已齐，升 stable 等用户试用后点头。
+2026-12-22 新增的 5 个 `multi-3d-*` skill 先置 beta：知识齐、锚点机检过、任务测试已做；
+触发测试于 2026-12-23 通过（T11）后按用户指示升 **stable**（ARCHITECTURE §7 三项验收均过；试用中若发现问题可降回 beta）。
 
 ## 3. 决策记录
 
@@ -146,3 +146,4 @@ AI 的 `pkill -x multi3d` 误终止于第 46 步（t=0.52 ns），RESTART1–4 �
 | 2026-12-22 | **postproc 新工具**：`multi-3d-postproc/tools/plot_3d_history.py`（读 output.csv 去重、×nsym 换算整靶、PRL 风格双面板历史图 + summary；程序化重叠检测 CLEAN=0/COLLISION=2；1G_25k 完整数据与 MG_130k 进行中数据实测 CLEAN 并目检）；登记进 SKILL.md §4/Q4、python_recipes §3.5/§3.9；陷阱库补 pandas 列名 `dt` 撞 `.dt` 访问器；**multi-prl-figure 规则 22 + L-018**（重叠检测盒必须含刻度标签与轴标，图例不得默默外移）；锚点机检 927+275、0 问题；镜像已同步未提交。MG_130k 巡检自动化建立（见 §5 ⑨） |
 | 2026-12-22 | **make_figs.py 修复**（标题单元数现算、标注白底、两套 matplotlib 不配套时自动 `-s` 重启、自建输出目录；同步 `manual_zh/` 原件）；手册更正两处图注（区域表与网格图出自 1G_25k 而非未运行过的 MG_25k；三角形数 1328→1927）并重编（103 页）；陷阱库 +1（`python-dual-matplotlib-mplot3d-conflict`，共 82）、L-019；case-runner 知识补密集重试与结束判据；事故记录补 MG_130k 续算结果 |
 | 2026-12-23 | 用户指示“继续做”：修复两个过时路径的工具脚本（`run_all_cases.sh` 通配符、`batch_migrate.py` make_case；备份 `*.bak_flatpath_20261223`；通配符展开 73 个、make_case 临时目录实测；完整批量运行未执行）；T11 触发测试 5/5 通过（新建会话法）；v1.1 分支并入 main 并推送 |
+| 2026-12-23 | 5 个 `multi-3d-*` skill 由 beta 升 **stable**（用户指示；38 个文件的 status 字段、SKILL.md 索引表与待办、ARCHITECTURE、CLAUDE.md/AGENTS.md 同步） |

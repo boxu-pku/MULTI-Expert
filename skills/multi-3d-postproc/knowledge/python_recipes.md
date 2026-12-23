@@ -16,7 +16,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §12.4（不靠 GUI：用 Python 读取三维�
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - Python
   - r94io

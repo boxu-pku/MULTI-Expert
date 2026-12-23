@@ -15,7 +15,7 @@ doc_ref: "manual_zh/chapters/ch02_install.tex §2.6-2.7; manual_zh/chapters/ch13
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 安装检查
   - turbo

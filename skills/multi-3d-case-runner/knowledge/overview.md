@@ -16,7 +16,7 @@ doc_ref: "manual_zh/chapters/ch13_cases.tex §13"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 算例总表
   - 靶型

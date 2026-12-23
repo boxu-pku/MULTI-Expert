@@ -50,7 +50,7 @@ when_not_to_use: |
   - 混合物在一步里怎么用（thermo/radia 的加权公式） → multi-3d-physics
 layer: knowledge
 phase: 1
-status: beta
+status: stable
 created: 2026-12-22
 last_updated: 2026-12-23
 owner: claude
@@ -117,11 +117,11 @@ N/A（知识层）。**不要替用户运行** `Generate_Standard_Tables`、`sno
 
 | 文件 | 内容 | 当前状态 |
 |---|---|---|
-| `knowledge/overview.md` | material() 字段与默认值、六种内置材料总表、材料如何挂进算例、hook 缓存、混合规则、与 2D/1D 材料库的关系 | beta |
-| `knowledge/eos_table.md` | MPQEOS `.eos.data` 布局与单位、CGS/IS 两种读取、eos_material 的修正与插值、get_p_and_e 的 7 个返回数组、DT 表来源 | beta |
-| `knowledge/opacity_table.md` | SNOP 表=传统 MULTI 格式子表、各材料子表数、20 群边界、load_opacity/get_opacity/reduce_opacity、算例侧 load_opa_table/opa_material、解析自由—自由 | beta |
-| `knowledge/table_generation.md` | 26_EOSOPA 生成全链、安装脚本钩子、重跑命令、work/ 残留文件、给 3D 加新材料的五步 | beta |
-| `knowledge/pitfalls.md` | 材料类踩坑摘要索引 | beta |
+| `knowledge/overview.md` | material() 字段与默认值、六种内置材料总表、材料如何挂进算例、hook 缓存、混合规则、与 2D/1D 材料库的关系 | stable |
+| `knowledge/eos_table.md` | MPQEOS `.eos.data` 布局与单位、CGS/IS 两种读取、eos_material 的修正与插值、get_p_and_e 的 7 个返回数组、DT 表来源 | stable |
+| `knowledge/opacity_table.md` | SNOP 表=传统 MULTI 格式子表、各材料子表数、20 群边界、load_opacity/get_opacity/reduce_opacity、算例侧 load_opa_table/opa_material、解析自由—自由 | stable |
+| `knowledge/table_generation.md` | 26_EOSOPA 生成全链、安装脚本钩子、重跑命令、work/ 残留文件、给 3D 加新材料的五步 | stable |
+| `knowledge/pitfalls.md` | 材料类踩坑摘要索引 | stable |
 
 ## 5. 示例问答（作为基准）
 
@@ -147,10 +147,11 @@ mpqeos/snop 重新生成（`MULTI-3D.2026.2/r94/26_EOSOPA/Generate_Standard_Tabl
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-12-22 | 初始创建（MULTI-Expert v1.1：knowledge 5 篇，130 个锚点机检通过） | claude |
+| 2026-12-23 | 升 **stable**（用户指示；ARCHITECTURE §7 三项验收均过：触发测试 T11 5/5、任务测试 T4–T10、锚点全量机检 0 问题） | claude |
 
 ## 7. 待办与已知问题
 
 - [x] 触发测试通过（2026-12-23）：新会话里"3D 的腔壁是什么材料"→ 本 skill 被选中
 - [ ] LoadMF 读 IEOS/mgo/sgo 进 3D 的端到端可用性：待验证
 - [ ] `check_multi_file.py`（multi-table-tools）能否验证 SNOP 输出的 `.opa` 文件：待验证
-- [ ] 等用户反馈后由 beta 升 stable
+- [x] 已升 stable（2026-12-23，用户指示；T11 触发测试通过）

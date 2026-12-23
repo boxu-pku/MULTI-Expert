@@ -16,7 +16,7 @@ doc_ref: "manual_zh/chapters/ch11_running.tex §11.4"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 陷阱
   - ktag

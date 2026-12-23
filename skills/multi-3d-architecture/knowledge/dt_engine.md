@@ -12,7 +12,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §9"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - 引擎
   - 时间步进

@@ -15,7 +15,7 @@ doc_ref: "MULTI-3D_manual_zh.pdf §8.1"
 created: 2026-12-22
 last_verified: 2026-12-22
 verifier: claude
-status: beta
+status: stable
 tags:
   - material
   - 材料定义

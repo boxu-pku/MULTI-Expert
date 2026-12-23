@@ -48,7 +48,7 @@ when_not_to_use: |
   - 物理量的含义与算法（Tr 怎么算、ssi_pnodes 什么意思） → multi-3d-physics
 layer: tool
 phase: 1
-status: beta
+status: stable
 created: 2026-12-22
 last_updated: 2026-12-23
 owner: claude
@@ -125,14 +125,14 @@ owner: claude
 
 | 文件 | 内容 | 当前状态 |
 |---|---|---|
-| `knowledge/overview.md` | 输出文件一览、输出节奏、output.csv 各列、三条看结果的路线、与 2D 的差异 | beta |
-| `knowledge/data_formats.md` | r94A 字节布局、B<时间> 成员表、MF01/MF02 目录、RESTART/solid3d 成员、真实读取示例 | beta |
-| `knowledge/gui_workflow.md` | X11 消息机制、mpp26_22 菜单与操作步骤、场景文件、M3DPPS 工具表 | beta |
-| `knowledge/python_recipes.md` | r94io.py API、径向分布、八面体镜像、区域统计、RESTART、output.csv 去重（含 pandas 的 `dt` 列名坑）与能量收支、pgfplots、历史曲线出版图一条龙 | beta |
-| `knowledge/pitfalls.md` | 后处理类踩坑摘要索引 | beta |
+| `knowledge/overview.md` | 输出文件一览、输出节奏、output.csv 各列、三条看结果的路线、与 2D 的差异 | stable |
+| `knowledge/data_formats.md` | r94A 字节布局、B<时间> 成员表、MF01/MF02 目录、RESTART/solid3d 成员、真实读取示例 | stable |
+| `knowledge/gui_workflow.md` | X11 消息机制、mpp26_22 菜单与操作步骤、场景文件、M3DPPS 工具表 | stable |
+| `knowledge/python_recipes.md` | r94io.py API、径向分布、八面体镜像、区域统计、RESTART、output.csv 去重（含 pandas 的 `dt` 列名坑）与能量收支、pgfplots、历史曲线出版图一条龙 | stable |
+| `knowledge/pitfalls.md` | 后处理类踩坑摘要索引 | stable |
 | `tools/r94io.py` | r94A 二进制读取器（30 行核心，依赖 numpy） | stable |
 | `tools/make_figs.py` | 从算例生成径向分布/整靶散点/网格截面三张图的示例脚本（单元数现算；两套 matplotlib 不配套时自动以 `-s` 重启；标注锚点按球形腔几何） | stable |
-| `tools/plot_3d_history.py` | 读 output.csv（去重、×nsym 换算成整靶）→ PRL 风格双面板历史图 + summary；程序化重叠检测，CLEAN 退出 0 / COLLISION 退出 2 | beta |
+| `tools/plot_3d_history.py` | 读 output.csv（去重、×nsym 换算成整靶）→ PRL 风格双面板历史图 + summary；程序化重叠检测，CLEAN 退出 0 / COLLISION 退出 2 | stable |
 
 ## 5. 示例问答（作为基准）
 
@@ -166,10 +166,11 @@ owner: claude
 | 2026-12-22 | 初始创建（MULTI-Expert v1.1：knowledge 5 篇 + tools 2 个；任务测试=用 r94io.py 读取真实运行产物核对） | claude |
 | 2026-12-22 | 新增 tools/plot_3d_history.py（PRL 风格历史曲线一条龙；在 1G_25k 完整数据与 MG_130k 进行中数据上实测 CLEAN 并目检）；登记 output.csv 列名 `dt` 撞 pandas `.dt` 访问器的坑 | claude |
 | 2026-12-22 | 修复 make_figs.py：标题单元数从数据现算（原写死 1G_25k 的 24178）、标注加白底、两套 matplotlib 不配套时自动以 `-s` 重启、自建输出目录；同步 manual_zh 原件 | claude |
+| 2026-12-23 | 升 **stable**（用户指示；ARCHITECTURE §7 三项验收均过：触发测试 T11 5/5、任务测试 T4–T10、锚点全量机检 0 问题） | claude |
 
 ## 7. 待办与已知问题
 
 - [x] 触发测试通过（2026-12-23）：新会话里"B 文件怎么读"→ 本 skill 被选中
 - [ ] GUI 菜单文字来自源码，未在实际 X 会话里逐项点击验证
 - [ ] `mpp26_procedures/` 场景文件内写死的算例路径与时刻：待验证
-- [ ] 等用户反馈后由 beta 升 stable
+- [x] 已升 stable（2026-12-23，用户指示；T11 触发测试通过）

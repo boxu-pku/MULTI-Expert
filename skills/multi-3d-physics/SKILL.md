@@ -56,7 +56,7 @@ when_not_to_use: |
   - 结果出图与能量收支计算 → multi-3d-postproc
 layer: knowledge
 phase: 1
-status: beta
+status: stable
 created: 2026-12-22
 last_updated: 2026-12-23
 owner: claude
@@ -123,12 +123,12 @@ N/A（知识层）。需要读实际算例或日志时只做只读操作；不�
 
 | 文件 | 内容 | 当前状态 |
 |---|---|---|
-| `knowledge/overview.md` | compute() 流程、待沉积能量 ube、四道检查与日志原文、thermo 混合规则、三个能量诊断量、CPU 分项 | beta |
-| `knowledge/laser.md` | laser()、beam()、rays()、beams_hybrid/beams_NIF 配置、ray_2011 射线追踪与对称面反射、逆韧致吸收 | beta |
-| `knowledge/radia.md` | new_radia、群结构与 ngflag、随机方向与权重、radiation_quantities、radia_std 与 R26_* 函数、20 群边界表 | beta |
-| `knowledge/heat_ssi.md` | heat() 与限流、Spitzer 热导率、heat_matrix/heat_classical、ssi() 方程与鬼能量、ssi_pnodes/ssi_penerg | beta |
-| `knowledge/hydro.md` | hydro() 子循环、r24_hydro_001 交错网格格式、对称面边界数据、人工粘性、hydrocheck | beta |
-| `knowledge/pitfalls.md` | 物理类踩坑摘要索引 | beta |
+| `knowledge/overview.md` | compute() 流程、待沉积能量 ube、四道检查与日志原文、thermo 混合规则、三个能量诊断量、CPU 分项 | stable |
+| `knowledge/laser.md` | laser()、beam()、rays()、beams_hybrid/beams_NIF 配置、ray_2011 射线追踪与对称面反射、逆韧致吸收 | stable |
+| `knowledge/radia.md` | new_radia、群结构与 ngflag、随机方向与权重、radiation_quantities、radia_std 与 R26_* 函数、20 群边界表 | stable |
+| `knowledge/heat_ssi.md` | heat() 与限流、Spitzer 热导率、heat_matrix/heat_classical、ssi() 方程与鬼能量、ssi_pnodes/ssi_penerg | stable |
+| `knowledge/hydro.md` | hydro() 子循环、r24_hydro_001 交错网格格式、对称面边界数据、人工粘性、hydrocheck | stable |
+| `knowledge/pitfalls.md` | 物理类踩坑摘要索引 | stable |
 
 ## 5. 示例问答（作为基准）
 
@@ -155,9 +155,10 @@ N/A（知识层）。需要读实际算例或日志时只做只读操作；不�
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-12-22 | 初始创建（MULTI-Expert v1.1：knowledge 6 篇，154 个锚点机检通过；代码片段经逐字节比对） | claude |
+| 2026-12-23 | 升 **stable**（用户指示；ARCHITECTURE §7 三项验收均过：触发测试 T11 5/5、任务测试 T4–T10、锚点全量机检 0 问题） | claude |
 
 ## 7. 待办与已知问题
 
 - [x] 触发测试通过（2026-12-23）：新会话里"ngflag 是什么"→ 本 skill 被选中
 - [ ] R26 输运限制器、成环区域迭代收敛条件：只有中文手册的描述，源码文档未写明，标“待验证”
-- [ ] 等用户反馈后由 beta 升 stable
+- [x] 已升 stable（2026-12-23，用户指示；T11 触发测试通过）

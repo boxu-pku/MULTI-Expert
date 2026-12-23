@@ -62,7 +62,7 @@ when_not_to_use: |
   - 1D/2D 算例运行、2D 材料库 → multi-case-runner / multi-materials-db
 layer: knowledge
 phase: 1
-status: beta
+status: stable
 created: 2026-12-22
 last_updated: 2026-12-23
 owner: claude
@@ -131,13 +131,13 @@ N/A（知识层）。需要读实际算例来回答时只做只读操作（ls/gr
 
 | 文件 | 内容 | 当前状态 |
 |---|---|---|
-| `knowledge/overview.md` | MULTI-3D 是什么、单位、与 1D/2D 的关系、发行包目录、安装四步、3D 版尚无的物理 | beta |
-| `knowledge/case_anatomy.md` | 算例文件清单、User.r 入口、ctrl/state/thermo 结构、specs 私有数据、回调契约、初始条件与区域表 | beta |
-| `knowledge/modules.md` | 16 个 3D 相关模块、.s96_base 条目、编译链、编译产物、r24 文档即代码 | beta |
-| `knowledge/dt_engine.md` | 25_dt_engine：主循环、get_state/push_state、段积分、STEP2025、nextdt、调参建议 | beta |
-| `knowledge/grid_symmetry.md` | solid3dA/B、phys/num 参数、生成三步、gclass 与对称面、分辨率阶梯 | beta |
-| `knowledge/ale.md` | ALE 时间窗口、重分区、几何求交、FBF 重映、被重映的变量、边界条件 | beta |
-| `knowledge/pitfalls.md` | 结构类踩坑摘要索引 | beta |
+| `knowledge/overview.md` | MULTI-3D 是什么、单位、与 1D/2D 的关系、发行包目录、安装四步、3D 版尚无的物理 | stable |
+| `knowledge/case_anatomy.md` | 算例文件清单、User.r 入口、ctrl/state/thermo 结构、specs 私有数据、回调契约、初始条件与区域表 | stable |
+| `knowledge/modules.md` | 16 个 3D 相关模块、.s96_base 条目、编译链、编译产物、r24 文档即代码 | stable |
+| `knowledge/dt_engine.md` | 25_dt_engine：主循环、get_state/push_state、段积分、STEP2025、nextdt、调参建议 | stable |
+| `knowledge/grid_symmetry.md` | solid3dA/B、phys/num 参数、生成三步、gclass 与对称面、分辨率阶梯 | stable |
+| `knowledge/ale.md` | ALE 时间窗口、重分区、几何求交、FBF 重映、被重映的变量、边界条件 | stable |
+| `knowledge/pitfalls.md` | 结构类踩坑摘要索引 | stable |
 
 ## 5. 示例问答（作为基准）
 
@@ -166,9 +166,10 @@ N/A（知识层）。需要读实际算例来回答时只做只读操作（ls/gr
 | 日期 | 改动 | 改动人 |
 |---|---|---|
 | 2026-12-22 | 初始创建（MULTI-Expert v1.1：knowledge 7 篇，锚点机检通过；任务测试=对照源码与真实运行日志核实） | claude |
+| 2026-12-23 | 升 **stable**（用户指示；ARCHITECTURE §7 三项验收均过：触发测试 T11 5/5、任务测试 T4–T10、锚点全量机检 0 问题） | claude |
 
 ## 7. 待办与已知问题
 
 - [x] 触发测试通过（2026-12-23）：新会话里"3D 有哪些模块"→ 本 skill 被选中
 - [ ] `target005` 的 `shape()` 是否严格贴合 z=y 平面（八面体基本域的第三个面）未做几何验证
-- [ ] 等用户反馈后由 beta 升 stable（判据见 `agent/ARCHITECTURE.md` §7）
+- [x] 已升 stable（2026-12-23，用户指示；T11 触发测试通过）（判据见 `agent/ARCHITECTURE.md` §7）
