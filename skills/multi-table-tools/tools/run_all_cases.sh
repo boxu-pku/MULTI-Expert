@@ -5,7 +5,8 @@ export MULTI=/home/ubuntu/local/MULTI-2D.2026.3
 export PATH=$PATH:$MULTI/r94/boot-3.2:.
 TOOLS=$MULTI/work/eos_opacity_tools
 
-for d in $MULTI/validation_cases/*Check; do
+# validation_cases 自 2026-08-13 起按材料归组：<X>/<X>Check（平铺通配符匹配不到任何算例）
+for d in $MULTI/validation_cases/*/*Check; do
     name=$(basename "$d")
     [ "$name" == "TiCheck" ] && continue   # Ti 已验收
     echo "===== $name ====="

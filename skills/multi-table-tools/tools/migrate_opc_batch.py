@@ -10,7 +10,7 @@ migrate_opc_batch.py — 为 EOS-only 材料配 hyades opc 单群平均不透明
 对每种材料:
   1. opc → tables/X_OPC.ROSS / X_OPC.PLANCK (sgo 单群表)
   2. check_multi_file 验证
-  3. 生成 1D 验证算例 validation_cases/XCheck/
+  3. 生成 1D 验证算例 validation_cases/X/XCheck/
   4. 拟合 Rosseland 平均自由程(供 2D opafun), 输出到 stdout 供登记
 """
 import os

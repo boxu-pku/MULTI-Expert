@@ -50,7 +50,7 @@ layer: tool
 phase: 1
 status: beta
 created: 2026-12-22
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 owner: claude
 ---
 
@@ -169,7 +169,7 @@ owner: claude
 
 ## 7. 待办与已知问题
 
-- [ ] 触发测试未做（新对话里用"B 文件怎么读"、"3D 结果怎么画"等句子验证）
+- [x] 触发测试通过（2026-12-23）：新会话里"B 文件怎么读"→ 本 skill 被选中
 - [ ] GUI 菜单文字来自源码，未在实际 X 会话里逐项点击验证
 - [ ] `mpp26_procedures/` 场景文件内写死的算例路径与时刻：待验证
 - [ ] 等用户反馈后由 beta 升 stable

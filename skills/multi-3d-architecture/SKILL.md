@@ -64,7 +64,7 @@ layer: knowledge
 phase: 1
 status: beta
 created: 2026-12-22
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 owner: claude
 ---
 
@@ -169,6 +169,6 @@ N/A（知识层）。需要读实际算例来回答时只做只读操作（ls/gr
 
 ## 7. 待办与已知问题
 
-- [ ] 触发测试未做：需要在新的对话里用"3D 有哪些模块"等句子验证本 skill 是否被选中
+- [x] 触发测试通过（2026-12-23）：新会话里"3D 有哪些模块"→ 本 skill 被选中
 - [ ] `target005` 的 `shape()` 是否严格贴合 z=y 平面（八面体基本域的第三个面）未做几何验证
 - [ ] 等用户反馈后由 beta 升 stable（判据见 `agent/ARCHITECTURE.md` §7）

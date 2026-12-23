@@ -52,7 +52,7 @@ layer: knowledge
 phase: 1
 status: beta
 created: 2026-12-22
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 owner: claude
 ---
 
@@ -150,7 +150,7 @@ mpqeos/snop 重新生成（`MULTI-3D.2026.2/r94/26_EOSOPA/Generate_Standard_Tabl
 
 ## 7. 待办与已知问题
 
-- [ ] 触发测试未做（新对话里用"3D 的腔壁是什么材料"、"opa 表多少群"等句子验证）
+- [x] 触发测试通过（2026-12-23）：新会话里"3D 的腔壁是什么材料"→ 本 skill 被选中
 - [ ] LoadMF 读 IEOS/mgo/sgo 进 3D 的端到端可用性：待验证
 - [ ] `check_multi_file.py`（multi-table-tools）能否验证 SNOP 输出的 `.opa` 文件：待验证
 - [ ] 等用户反馈后由 beta 升 stable

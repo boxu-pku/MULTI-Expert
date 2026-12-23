@@ -53,7 +53,7 @@ MULTI-Expert 是一套**文件化的 AI 知识库系统**，由 15 个专门 ski
 | `multi-3d-case-runner` | 跑/监控/续算/清理/排错 3D 算例（M3D_*），批处理，改算例流程单 |
 
 > 5 个 `multi-3d-*` skill 为 v1.1 新增，状态 **beta**：知识齐、锚点全量机检通过、任务测试已做，
-> 触发测试待新对话验证；试用满意后可升 stable（判据见 `agent/ARCHITECTURE.md` §7）。
+> 触发测试已通过（2026-12-23，5/5 命中）；试用满意后可升 stable（判据见 `agent/ARCHITECTURE.md` §7）。
 
 ### 配套知识资产
 
@@ -122,4 +122,4 @@ skill 文本中的机器相关路径一律写成变量（约定见 `multi_env.sh
 | 版本 | 日期 | 内容 |
 |---|---|---|
 | v1.0 | 2026-08-11 建成，2026-11-22 推送 | 10 个 skill（5 知识 + 3 工具 + 2 操作）+ agent 治理 + 8 份治理文档 + 表工具收编 |
-| v1.1 | 2026-12-22 | 扩展到 MULTI-3D.2026.2：+5 个 `multi-3d-*` skill（共 15 个）、陷阱库至 82 条、锚点机检脚本与 3D 锚点约定、修正按材料归组后的 validation_cases 路径、中文手册 PDF 入 docs/、`sync_from_source.sh`；`plot_3d_history.py` 出版图工具、`make_figs.py` 修复（单元数现算、两套 matplotlib 自检重启） |
+| v1.1 | 2026-12-22（12-23 补充） | 扩展到 MULTI-3D.2026.2：+5 个 `multi-3d-*` skill（共 15 个）、陷阱库至 82 条、锚点机检脚本与 3D 锚点约定、修正按材料归组后的 validation_cases 路径、中文手册 PDF 入 docs/、`sync_from_source.sh`；`plot_3d_history.py` 出版图工具、`make_figs.py` 修复（单元数现算、两套 matplotlib 自检重启）；12-23：修正 `run_all_cases.sh`/`batch_migrate.py` 的 validation_cases 归组路径，触发测试 5/5 通过 |

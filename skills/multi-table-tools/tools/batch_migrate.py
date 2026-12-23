@@ -11,7 +11,7 @@ batch_migrate.py — 材料批量迁移驱动（清单见 migrate_manifest.py）
     2. 总表 → 1D 电子/离子表 (split_ieos_table 算法) → MULTI-IFE-2015/tables/
     3. 不透明度/Zeff: Thermos(去CR+修-INF) 或 CELIA(去CR) → tables/
     4. 全部 check_multi_file 验证
-    5. 生成 1D 验证算例 validation_cases/<X>Check/
+    5. 生成 1D 验证算例 validation_cases/<X>/<X>Check/（2026-08-13 起按材料归组）
   eos_only 批次: 仅步骤 1 + MODINFO/README
 
 用法: python3 batch_migrate.py [材料名...]   (缺省 = 全部)
@@ -244,7 +244,7 @@ CASE_TEMPLATE = """!------------------------------------------------------------
 
 
 def make_case(name, A, Z, rho0, e_id, i_id, z_id, z_file, p_id, planck_file, r_id, ross_file):
-    d = f"{CASES}/{name}Check"
+    d = f"{CASES}/{name}/{name}Check"      # 按材料归组：<X>/<X>Check
     os.makedirs(d, exist_ok=True)
     z_file_line = f"   z_file      = 'tables/{z_file}',\n" if z_id >= 0 else ""
     with open(f"{d}/data.in", "w") as f:
@@ -253,8 +253,8 @@ def make_case(name, A, Z, rho0, e_id, i_id, z_id, z_file, p_id, planck_file, r_i
                                      z_file_line=z_file_line,
                                      p_id=p_id, planck_file=planck_file,
                                      r_id=r_id, ross_file=ross_file))
-    shutil.copy(f"{CASES}/TiCheck/RUN", f"{d}/RUN")
-    shutil.copy(f"{CASES}/TiCheck/CLEAR", f"{d}/CLEAR")
+    shutil.copy(f"{CASES}/Ti/TiCheck/RUN", f"{d}/RUN")
+    shutil.copy(f"{CASES}/Ti/TiCheck/CLEAR", f"{d}/CLEAR")
     with open(f"{d}/FILELIST", "w") as f:
         f.write("FILELIST\ndata.in\nRUN\nCLEAR\n*.png\n")
     os.chmod(f"{d}/RUN", 0o755)

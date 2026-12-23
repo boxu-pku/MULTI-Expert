@@ -45,7 +45,7 @@ layer: operator
 phase: 1
 status: beta
 created: 2026-12-22
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 owner: claude
 ---
 
@@ -161,7 +161,7 @@ turbo 只用于检查安装（灰体、步长判据关闭、只算 5 ns），不
 
 ## 8. 待办与已知问题
 
-- [ ] 触发测试未做（新对话里用"跑一下 M3D_spherical_turbo"验证本 skill 而不是 multi-case-runner 被选中）
+- [x] 触发测试通过（2026-12-23）：新会话里"跑一下 M3D_spherical_turbo"→ 本 skill 被选中（未命中 multi-case-runner）
 - [ ] `examples/run_3d_case.sh` 未实际运行过（按规范不在无人值守时启动算例）
 - [ ] NIF 类算例（M3D_NIF_*）本机未完整跑过，时长只有手册数字
 - [ ] 等用户反馈后由 beta 升 stable
